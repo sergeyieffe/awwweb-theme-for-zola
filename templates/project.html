@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock %}
+
+{% block content %}
+<div class="blog-layout">
+<div>
+<div class="project-swatch" data-project-swatch></div>
+<div class="about-thumbs" data-project-thumbs></div>
+</div>
+<aside class="blog-side project-side" aria-label="Project">
+	<div class="stack">
+		<article>
+			<h2>{{ page.title }}</h2>
+			{% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+			{{ page.content | safe }}
+		</article>
+	</div>
+</aside>
+</div>
+{% endblock content %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ section.title }}</h1>
+{% if section.extra.works_path %}
+{% set works_section_path = section.extra.works_path | replace(from="@/", to="") %}
+{% set works = get_section(path=works_section_path) %}
+{% if works.pages %}
+<div class="gallery gallery-colors">
+	{% for page in works.pages %}
+	{% if loop.index <= 10 %}
+	<article>
+		<a href="{{ page.permalink }}" aria-label="{{ page.title }}">
+			<span class="swatch"><span class="title-pill">{{ page.title }}</span></span>
+		</a>
+	</article>
+	{% endif %}
+	{% endfor %}
+</div>
+{% endif %}
+{% endif %}
+{% if section.extra.slides %}
+<section class="slideshow" data-slideshow aria-roledescription="carousel" aria-label="Selected work">
+	{% for slide in section.extra.slides %}
+	<article class="slide dots{% if loop.first %} is-active{% endif %}" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ loop.length }}"{% if not loop.first %} aria-hidden="true"{% endif %}>
+		<strong>{{ slide.title }}</strong>
+		<p>{{ slide.text }}</p>
+	</article>
+	{% endfor %}
+	<button class="prev" type="button" aria-label="Previous slide">&#8249;</button>
+	<button class="next" type="button" aria-label="Next slide">&#8250;</button>
+	<div class="slide-dots">
+		{% for slide in section.extra.slides %}
+		<button class="slide-dot{% if loop.first %} is-active{% endif %}" type="button" aria-label="Slide {{ loop.index }}"></button>
+		{% endfor %}
+	</div>
+</section>
+{% endif %}
+{% if section.extra.newsletter %}
+<form class="newsletter" method="post" action="{{ section.extra.form_action | default(value='#') }}">
+	<h2>Subscribe</h2>
+	<div class="newsletter-row">
+		<input id="newsletter-email" type="email" name="email" required autocomplete="email" placeholder="Email" aria-label="Email">
+		<button type="submit">Subscribe</button>
+	</div>
+	<p class="newsletter-thanks" hidden>Thanks. You're on the list.</p>
+</form>
+{% endif %}
+{% endblock content %}

@@ -1,0 +1,62 @@
+{% set_global blog_section = false %}
+{% if page is defined and page.ancestors %}
+	{% set blog_section = get_section(path=page.ancestors | last) %}
+{% elif section is defined %}
+	{% set blog_section = section %}
+{% elif config.extra.blog_path is defined %}
+	{% set blog_section = get_section(path=config.extra.blog_path | replace(from="@/", to="")) %}
+{% endif %}
+
+{% set_global has_tags = false %}
+{% for tax in config.taxonomies %}
+	{% if tax.name == "tags" %}
+		{% set_global has_tags = true %}
+	{% endif %}
+{% endfor %}
+
+<aside class="blog-side" aria-label="Blog">
+	{% if page is defined and page.earlier %}
+	<section class="archive">
+		<h2>Next</h2>
+		<nav aria-label="Next">
+			<a href="{{ page.earlier.permalink }}">{{ page.earlier.title }}</a>
+		</nav>
+	</section>
+	{% endif %}
+	{% if hide_archive is not defined and blog_section and blog_section.pages %}
+	<section class="archive">
+		<h2>Archive</h2>
+		<nav aria-label="Archive">
+			{% for post in blog_section.pages %}
+			<a href="{{ post.permalink }}"{% if loop.index > 3 %} hidden{% endif %}>{{ post.title }}</a>
+			{% endfor %}
+			{% if blog_section.pages | length > 3 %}
+			<button type="button" class="archive-more" aria-expanded="false">All posts...</button>
+			{% endif %}
+		</nav>
+	</section>
+	{% endif %}
+	{% if page is not defined and has_tags %}
+		{% set tags = get_taxonomy(kind="tags") %}
+		{% if tags.items %}
+		<section>
+			<h2>Tags</h2>
+			<nav class="pills" aria-label="Tags">
+				{% for tag in tags.items %}
+				<a href="{{ tag.permalink }}" {% if current_url == tag.permalink %}aria-current="page"{% endif %}>{{ tag.name }}</a>
+				{% endfor %}
+			</nav>
+		</section>
+		{% endif %}
+	{% endif %}
+	{% if config.build_search_index %}
+	<section>
+		<form class="blog-search" role="search">
+			<input id="blog-search" type="search" name="q" placeholder="Search this blog" aria-label="Search this blog" maxlength="15" autocomplete="off">
+		</form>
+		<div class="search-results" hidden>
+			<ul class="search-results__items"></ul>
+		</div>
+	</section>
+	{% endif %}
+</aside>

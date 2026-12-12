@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Tags — {{ config.title }}{% endblock %}
+
+{% block content %}
+<div class="blog-layout">
+<div>
+<p class="lede">Every tag used on the blog.</p>
+<nav class="pills" aria-label="Tags">
+	{% for item in terms %}
+	<a href="{{ item.permalink }}">{{ item.name }} <span class="count">{{ item.pages | length }}</span></a>
+	{% endfor %}
+</nav>
+</div>
+{% set_global hide_archive = true %}
+{% include "partials/blog-side.html" %}
+</div>
+{% endblock content %}

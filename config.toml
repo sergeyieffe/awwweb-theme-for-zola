@@ -1,0 +1,50 @@
+base_url = "http://127.0.0.1:1111"
+title = "Awwweb"
+description = "A Zola theme that explains how Zola builds a site."
+default_language = "en"
+compile_sass = false
+build_search_index = true
+
+generate_feeds = true
+
+taxonomies = [
+  { name = "tags", feed = true },
+  { name = "categories" },
+]
+
+[search]
+include_title = true
+include_description = true
+include_content = true
+index_format = "elasticlunr_javascript"
+
+[markdown]
+external_links_target_blank = false
+
+[extra]
+logo_text = "awwweb"
+dark = false
+footer_text = "Awwweb theme"
+github_url = "https://github.com/sergeyieffe/awwweb-zola-theme"
+blog_path = "blog/_index.md"
+works_path = "works/_index.md"
+
+[[extra.menu]]
+name = "Blog"
+path = "@/blog/_index.md"
+
+[[extra.menu]]
+name = "Projects"
+path = "@/works/_index.md"
+
+[[extra.menu]]
+name = "About"
+path = "@/about/_index.md"
+
+[[extra.footer_links]]
+name = "Privacy"
+url = ""
+
+[[extra.footer_links]]
+name = "Sitemap"
+path = "@/sitemap/_index.md"

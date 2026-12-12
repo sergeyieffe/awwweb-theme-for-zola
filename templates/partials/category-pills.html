@@ -1,0 +1,22 @@
+{% set_global has_categories = false %}
+{% for tax in config.taxonomies %}
+	{% if tax.name == "categories" %}
+		{% set_global has_categories = true %}
+	{% endif %}
+{% endfor %}
+
+{% if has_categories %}
+{% set categories = get_taxonomy(kind="categories") %}
+{% if categories.items %}
+<nav class="pills" aria-label="Project categories">
+	{% if section is defined %}
+	<a href="{{ section.permalink }}" data-filter="all" {% if current_url == section.permalink %}aria-current="page"{% endif %}>All</a>
+	{% elif config.extra.works_path is defined %}
+	<a href="{{ get_url(path='@/' ~ (config.extra.works_path | replace(from='@/', to=''))) }}" data-filter="all">All</a>
+	{% endif %}
+	{% for item in categories.items %}
+	<a href="{{ item.permalink }}" data-filter="{{ item.name | lower }}" {% if term is defined and term.permalink == item.permalink %}aria-current="page"{% endif %}>{{ item.name }}</a>
+	{% endfor %}
+</nav>
+{% endif %}
+{% endif %}

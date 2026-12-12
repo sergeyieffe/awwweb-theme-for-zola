@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} — {{ config.title }}{% endblock %}
+
+{% block content %}
+{% if section.extra.columns %}
+<div class="pillars">
+	{% for column in section.extra.columns %}
+	<section class="srvlst">
+		<h2>{{ column.title }}</h2>
+		<ul>
+			{% for item in column.items %}
+			<li>{{ item }}</li>
+			{% endfor %}
+		</ul>
+		{% if column.image %}
+		<a class="planr" href="{{ column.url | default(value='#') }}"><img src="{{ get_url(path=column.image) }}" width="180" height="44" alt="{{ column.alt | default(value=column.title) }}"></a>
+		{% endif %}
+	</section>
+	{% endfor %}
+</div>
+{% endif %}
+{% endblock content %}

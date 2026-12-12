@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+	{% block head %}
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{% block title %}{{ config.title }}{% endblock %}</title>
+	{% set meta_description = config.description %}
+	{% if page is defined and page.description %}
+		{% set meta_description = page.description %}
+	{% elif section is defined and section.description %}
+		{% set meta_description = section.description %}
+	{% endif %}
+	{% if meta_description %}
+	<meta name="description" content="{{ meta_description }}">
+	{% endif %}
+	{% if config.generate_feeds %}
+	{% set feed_filename = config.feed_filenames | first | default(value="atom.xml") %}
+	<link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path=feed_filename) }}">
+	{% endif %}
+	<link rel="stylesheet" href="{{ get_url(path='css/style.css', cachebust=true) }}">
+	{% block extra_head %}{% endblock %}
+	{% endblock head %}
+</head>
+<body class="{% if current_path == "/" %}is-index{% endif %}{% if config.extra.dark %} dark{% endif %}">
+	<a class="skip" href="#content">Skip to content</a>
+	{% set home = get_url(path="@/_index.md") %}
+	<div class="layout"><div class="main-frame">
+		{% block header %}
+		<header id="header">
+			<form class="site-search" role="search">
+				<div class="logo-slot">
+				<p id="logo">
+					{% if current_url == home %}
+					<span>{{ config.extra.logo_text | default(value="awwweb") }}</span>
+					{% else %}
+					<a href="{{ home }}">{{ config.extra.logo_text | default(value="awwweb") }}</a>
+					{% endif %}
+				</p>
+				{% if config.build_search_index %}
+				<input id="site-search" type="text" name="q" placeholder="search site..." maxlength="30" autocomplete="off" aria-label="Search the site" enterkeyhint="search">
+				{% endif %}
+				</div>
+				<div class="header-end">
+				<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">
+					<span class="bars" aria-hidden="true"></span>
+					<span class="sr-only">Menu</span>
+				</button>
+			{% block nav %}
+			<nav aria-label="Primary">
+				<ul id="nav">
+					{% if config.build_search_index %}
+					<li class="nav-search-item">
+						<button class="search-icon" type="button" aria-expanded="false" aria-controls="site-search" aria-label="Search the site">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true">
+								<circle cx="12" cy="12" r="7"></circle>
+							</svg>
+							<span>Search</span>
+						</button>
+					</li>
+					{% endif %}
+					{% if current_url != home %}
+					<li><a href="{{ home }}">Home</a></li>
+					{% endif %}
+					{% set_global works_nav = "" %}
+					{% if config.extra.works_path is defined %}
+						{% set_global works_nav = get_url(path="@/" ~ (config.extra.works_path | replace(from="@/", to=""))) %}
+					{% endif %}
+					{% set_global blog_nav = "" %}
+					{% if config.extra.blog_path is defined %}
+						{% set_global blog_nav = get_url(path="@/" ~ (config.extra.blog_path | replace(from="@/", to=""))) %}
+					{% endif %}
+					{% for item in config.extra.menu | default(value=[]) %}
+						{% if item.path is defined %}
+							{% set href = get_url(path=item.path) %}
+						{% else %}
+							{% set href = item.url %}
+						{% endif %}
+						{% set on_item = current_url and href != home and (current_url == href or current_url is starting_with(pat=href)) %}
+						{% set project_child = works_nav and href == works_nav and current_url != works_nav %}
+						{% set_global blog_child = false %}
+						{% if current_url and blog_nav and href == blog_nav and current_url != blog_nav %}
+							{% if current_url is starting_with(pat=blog_nav ~ "page/") %}
+							{% else %}
+								{% set_global blog_child = true %}
+							{% endif %}
+						{% endif %}
+						{% if on_item and not project_child and not blog_child %}
+						<li><span aria-current="page">{{ item.name }}</span></li>
+						{% else %}
+						<li><a href="{{ href }}">{{ item.name }}</a></li>
+						{% endif %}
+					{% endfor %}
+				</ul>
+			</nav>
+			{% endblock nav %}
+				</div>
+				{% if config.build_search_index %}
+				<div class="search-results" hidden>
+					<ul class="search-results__items"></ul>
+				</div>
+				{% endif %}
+			</form>
+		</header>
+		{% endblock header %}
+		<main id="content">
+			{% block content %}{% endblock %}
+		</main>
+	</div>
+	{% block footer %}
+	<footer id="footer">
+		<div class="main-frame">
+			<div class="footer-cols">
+			{% set menu_items = config.extra.menu | default(value=[]) %}
+			{% if menu_items | length > 0 %}
+			<p class="recommended"><strong>Related:</strong>
+				{% set_global blog_url = "" %}
+				{% if config.extra.blog_path is defined %}
+					{% set_global blog_url = get_url(path="@/" ~ (config.extra.blog_path | replace(from="@/", to=""))) %}
+				{% endif %}
+				{% set_global works_url = "" %}
+				{% if config.extra.works_path is defined %}
+					{% set_global works_url = get_url(path="@/" ~ (config.extra.works_path | replace(from="@/", to=""))) %}
+				{% endif %}
+				{% set on_project = current_url and works_url and current_url is starting_with(pat=works_url) and current_url != works_url %}
+				{% set_global on_blog_index = false %}
+				{% set_global on_blog_page = false %}
+				{% if current_url and blog_url %}
+					{% if current_url == blog_url or current_url is starting_with(pat=blog_url ~ "page/") %}
+						{% set_global on_blog_index = true %}
+					{% elif current_url is starting_with(pat=blog_url) or "/tags/" in current_url %}
+						{% set_global on_blog_page = true %}
+					{% endif %}
+				{% elif current_url and "/tags/" in current_url %}
+					{% set_global on_blog_page = true %}
+				{% endif %}
+				{% if on_project %}
+					<a href="{{ works_url }}">Projects</a>
+					{% if blog_url %}<a href="{{ blog_url }}">Blog</a>{% endif %}
+				{% elif on_blog_index %}
+					{% if works_url %}<a href="{{ works_url }}">Projects</a>{% endif %}
+				{% elif on_blog_page %}
+					{% if blog_url %}<a href="{{ blog_url }}">Blog</a>{% endif %}
+					{% if works_url %}<a href="{{ works_url }}">Projects</a>{% endif %}
+				{% else %}
+					{% for item in menu_items %}
+						{% if item.path is defined %}{% set href = get_url(path=item.path) %}{% else %}{% set href = item.url %}{% endif %}
+						{% if current_url and href != home and (current_url == href or current_url is starting_with(pat=href)) %}<span>{{ item.name }}</span>{% else %}<a href="{{ href }}">{{ item.name }}</a>{% endif %}
+					{% endfor %}
+				{% endif %}
+			</p>
+			{% endif %}
+			<div class="footer-end">
+				<p class="footer-line">
+					{% set footer_links = config.extra.footer_links | default(value=[]) %}
+					{% for link in footer_links %}
+						{% if link.path is defined %}
+						<a href="{{ get_url(path=link.path) }}">{{ link.name }}</a>
+						{% elif link.url is defined %}
+						<a href="{{ link.url }}">{{ link.name }}</a>
+						{% else %}
+						<span>{{ link.name }}</span>
+						{% endif %}
+					{% endfor %}
+				</p>
+			</div>
+			</div>
+		</div>
+	</footer>
+	{% endblock footer %}
+	</div>
+	{% block scripts %}
+	{% if config.build_search_index %}
+	<script src="{{ get_url(path='elasticlunr.min.js') }}" defer></script>
+	{% set search_index_path = "search_index." ~ lang ~ ".js" %}
+	<script src="{{ get_url(path=search_index_path) }}" defer></script>
+	<script src="{{ get_url(path='js/site-search.js', cachebust=true) }}" defer></script>
+	<script src="{{ get_url(path='js/blog-search.js', cachebust=true) }}" defer></script>
+	{% endif %}
+	<script src="{{ get_url(path='js/script.js', cachebust=true) }}" defer></script>
+	{% endblock scripts %}
+</body>
+</html>

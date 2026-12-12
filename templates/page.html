@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock %}
+
+{% block content %}
+<div class="blog-layout">
+<div>
+<h2>{{ page.title }}</h2>
+{% if page.date %}
+<p class="hint"><time datetime="{{ page.date }}">{{ page.date }}</time></p>
+{% endif %}
+{% if page.extra.color %}
+<div class="post-figure" style="background: {{ page.extra.color }}; height: {{ page.extra.height }}" role="img" aria-label=""></div>
+{% endif %}
+{% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+<div class="stack">{{ page.content | safe }}</div>
+{% if page.taxonomies.tags %}
+<nav class="pills" aria-label="Tags">
+	{% for name in page.taxonomies.tags %}
+	<a href="{{ get_taxonomy_url(kind='tags', name=name) }}">{{ name }}</a>
+	{% endfor %}
+</nav>
+{% endif %}
+<nav class="pager" aria-label="More posts">
+	{% if page.later %}<a href="{{ page.later.permalink }}">Newer</a>{% endif %}
+	{% if page.earlier %}<a href="{{ page.earlier.permalink }}">Older</a>{% endif %}
+</nav>
+</div>
+{% include "partials/blog-side.html" %}
+</div>
+{% endblock content %}

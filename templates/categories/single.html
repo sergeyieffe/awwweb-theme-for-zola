@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ term.name }} — {{ config.title }}{% endblock %}
+
+{% block content %}
+{% include "partials/category-pills.html" %}
+<div class="gallery gallery-colors gallery-projects">
+	{% for page in term.pages %}
+	{% include "partials/project-card.html" %}
+	{% endfor %}
+</div>
+{% endblock content %}

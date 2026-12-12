@@ -1,0 +1,15 @@
+name = "awwweb"
+description = "Minimal black-and-white Zola theme for a studio portfolio and blog, with pill navigation, color-swatch galleries, taxonomies, and client-side search."
+tags = ["portfolio", "blog", "minimal", "studio"]
+license = "MIT"
+homepage = ""
+min_version = "0.19.0"
+demo = ""
+
+[extra]
+logo_text = "awwweb"
+dark = false
+footer_text = "Awwweb theme"
+
+[author]
+name = "Awwweb"

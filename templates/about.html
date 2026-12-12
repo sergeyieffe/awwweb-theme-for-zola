@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} — {{ config.title }}{% endblock %}
+
+{% block content %}
+{% if section.extra.swatches %}
+{% set first = section.extra.swatches | first %}
+<div class="about-layout">
+	<div class="stack">
+		<h2>The theme</h2>
+		{{ section.content | safe }}
+	</div>
+	<div class="about-visual" data-about-gallery>
+		<div class="about-photo" style="background: {{ first.color }}; aspect-ratio: {{ first.width | replace(from='px', to='') }} / 96" role="img" aria-label="{{ first.name }}"></div>
+		<div class="about-thumbs">
+			{% for swatch in section.extra.swatches %}
+			<button type="button"{% if loop.first %} class="is-active"{% endif %} style="background: {{ swatch.color }}; width: {{ swatch.width }}" data-color="{{ swatch.color }}" data-name="{{ swatch.name }}" aria-label="{{ swatch.name }}"></button>
+			{% endfor %}
+		</div>
+	</div>
+</div>
+{% else %}
+<div class="dots card" aria-hidden="true">···· ···· ····</div>
+<div class="stack">
+	<h2>The theme</h2>
+	{{ section.content | safe }}
+</div>
+{% endif %}
+{% if section.extra.heading or section.extra.lead or section.extra.closing %}
+<div class="about-words">
+	<div class="about-visual" data-about-gallery data-min="1" data-max="3">
+		<div class="about-photo" style="background: #c9d7f2; aspect-ratio: 168 / 96" role="img" aria-label="Mark"></div>
+		<div class="about-thumbs">
+			<button type="button" class="is-active" style="background: #c9d7f2; width: 168px" data-color="#c9d7f2" data-name="Mark" aria-label="Mark"></button>
+			<button type="button" style="background: #bfe6d4; width: 112px" data-color="#bfe6d4" data-name="Identity" aria-label="Identity"></button>
+			<button type="button" style="background: #f6e3b4; width: 196px" data-color="#f6e3b4" data-name="Print" aria-label="Print"></button>
+		</div>
+	</div>
+	<div>
+		{% if section.extra.heading %}
+		<h2>{{ section.extra.heading }}</h2>
+		{% endif %}
+		{% if section.extra.lead %}
+		<div class="about-copy"><p>{{ section.extra.lead }}</p></div>
+		{% endif %}
+		{% if section.extra.closing %}
+		<div class="about-copy">{{ section.extra.closing | markdown | safe }}</div>
+		{% endif %}
+	</div>
+</div>
+{% endif %}
+{% if section.extra.columns %}
+<div class="pillars home-pillars">
+	{% for column in section.extra.columns %}
+	<section class="srvlst">
+		<h2>{{ column.title }}</h2>
+		<ul>
+			{% for item in column.items %}
+			<li>{{ item }}</li>
+			{% endfor %}
+		</ul>
+	</section>
+	{% endfor %}
+</div>
+{% endif %}
+<p class="about-credit">Awwweb theme for Zola | Сергей Иеффе<span><a href="{{ config.extra.github_url }}">GitHub</a></span><span><a href="https://opensource.org/license/mit">MIT Licence</a></span></p>
+{% endblock content %}

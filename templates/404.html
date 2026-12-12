@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Page not found — {{ config.title }}{% endblock %}
+
+{% block content %}
+<p class="lede">That address is not in this site. Head back home and pick a section.</p>
+<p><a href="{{ get_url(path='@/_index.md') }}">Back to the homepage</a></p>
+{% endblock content %}

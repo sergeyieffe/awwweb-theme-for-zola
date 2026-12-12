@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} — {{ config.title }}{% endblock %}
+
+{% block content %}
+{% if section.content %}
+<div class="lede">{{ section.content | safe }}</div>
+{% endif %}
+{% include "partials/category-pills.html" %}
+<div class="gallery gallery-colors gallery-projects works-gallery" data-live-filter="true">
+	{% for page in section.pages %}
+	{% include "partials/project-card.html" %}
+	{% endfor %}
+</div>
+{% endblock content %}

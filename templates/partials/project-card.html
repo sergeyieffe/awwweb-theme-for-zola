@@ -1,0 +1,9 @@
+<article data-categories="{% if page.taxonomies.categories %}{% for name in page.taxonomies.categories %}{{ name | lower }}{% if not loop.last %},{% endif %}{% endfor %}{% endif %}">
+	<a href="{{ page.permalink }}">
+		<span class="swatch"></span>
+		<span class="caption">
+			<strong>{{ page.title }}</strong>
+			{% if page.description %}<span>{{ page.description }}</span>{% endif %}
+		</span>
+	</a>
+</article>

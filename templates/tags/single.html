@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ term.name }} — {{ config.title }}{% endblock %}
+
+{% block content %}
+<div class="blog-layout">
+<div>
+<div class="stack">
+	{% for page in term.pages %}
+	<article>
+		<h2><a href="{{ page.permalink }}">{{ page.title }}</a></h2>
+	</article>
+	{% endfor %}
+</div>
+{% if config.extra.blog_path is defined %}
+<p class="to-all"><a href="{{ get_url(path='@/' ~ (config.extra.blog_path | replace(from='@/', to=''))) }}">To all posts</a></p>
+{% else %}
+<p class="to-all"><a href="{{ get_url(path='tags') }}">All tags</a></p>
+{% endif %}
+</div>
+{% set_global hide_archive = true %}
+{% include "partials/blog-side.html" %}
+</div>
+{% endblock content %}
