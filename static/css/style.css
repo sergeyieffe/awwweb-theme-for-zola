@@ -1012,7 +1012,8 @@ body.is-index #footer { padding-bottom: 160px; }
 
 [data-year] { margin-right: 0.35em; }
 
-.about-credit span { display: block; margin-top: 8px; }
+.about-credit span { display: block; }
+.about-credit span + span { margin-top: 8px; }
 
 .fmenu {
 	list-style: none;
