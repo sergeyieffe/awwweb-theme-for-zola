@@ -66,12 +66,10 @@ All options under `[extra]` in `config.toml` are optional:
 | `menu` | List of `{ name, path }` or `{ name, url }` for top navigation | `[]` |
 | `footer_links` | List of `{ name, path }` or `{ name, url }` in the footer | `[]` |
 
-### Search & Feeds
+### Templates & Feeds
 
 - Search (`elasticlunr_javascript`) is enabled automatically when `build_search_index = true` in `config.toml` and omitted cleanly when `false`.
 - Atom feed auto-discovery is added to `<head>` when `generate_feeds = true`.
-
-## Templates & Tera Blocks
 
 Override any template by placing a file at the same path in your site's `templates/` directory, or extend `base.html` using its blocks:
 
